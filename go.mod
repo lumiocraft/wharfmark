@@ -1,4 +1,4 @@
-module github.com/botyoiu852/lumio-ports
+module github.com/lumiocraft/lumio-ports
 
 go 1.22
 

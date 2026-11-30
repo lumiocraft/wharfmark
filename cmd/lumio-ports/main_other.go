@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/botyoiu852/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/lumio-ports/internal/portscan"
 )
 
 func platformMain(portscan.Options) int {

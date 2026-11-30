@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/botyoiu852/lumio-ports/internal/portscan"
-	"github.com/botyoiu852/lumio-ports/internal/winnet"
+	"github.com/lumiocraft/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/lumio-ports/internal/winnet"
 )
 
 func platformMain(o portscan.Options) int {

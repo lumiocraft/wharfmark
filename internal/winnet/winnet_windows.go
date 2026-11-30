@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/botyoiu852/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/lumio-ports/internal/portscan"
 )
 
 var (

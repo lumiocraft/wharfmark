@@ -70,7 +70,7 @@ It reads the local connection tables and process list and asks `netsh` for the r
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-ports.git
+git clone https://github.com/lumiocraft/lumio-ports.git
 cd lumio-ports
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o lumio-ports.exe ./cmd/lumio-ports
