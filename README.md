@@ -20,6 +20,10 @@ These are real sessions, recorded by the CI runners of this repo (no mock-up). A
 
 ![A real lumio-ports session recorded on a Linux runner](assets/demo-linux.png)
 
+**macOS** (macos-latest, home folder path shortened to `~`):
+
+![A real lumio-ports session recorded on a macOS runner](assets/demo-macos.png)
+
 The raw text is in [`assets/real-output.txt`](assets/real-output.txt) and the CI run that produced it is linked in the commit.
 
 ## The problem
