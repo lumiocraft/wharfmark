@@ -1,5 +1,7 @@
 # Lumio Ports
 
+[![CI](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-ports)](https://github.com/lumiocraft/lumio-ports/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-ports)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+
 **Who is using port 3000? And why does Windows say it is taken when nothing is?**
 
 `lumio-ports` shows the program behind every open port on Windows, tells you when Windows itself reserved the port (the classic Hyper-V / WSL / Docker trap), and frees a port in one command. One small console exe. No installer, no account, no network, nothing written to disk.
@@ -39,13 +41,15 @@ Safety: `--kill` asks first (or use `--yes`), never ends itself, and refuses sys
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-ports-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-ports-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it. Open a terminal in that folder (or add the folder to `PATH`).
 3. Run `lumio-ports.exe`.
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
 Ending processes owned by another user or by the system needs an administrator terminal.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-ports-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
