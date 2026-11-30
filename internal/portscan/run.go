@@ -5,11 +5,16 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"runtime"
+
 	"sort"
 	"strings"
 )
 
-// Backend is what the Windows side provides.
+// goos is the operating system the report is written for. Tests change it.
+var goos = runtime.GOOS
+
+// Backend is what each operating system provides.
 type Backend interface {
 	Sockets() ([]Socket, error)
 	Procs() (map[int]ProcInfo, error)
@@ -70,18 +75,19 @@ func ParseArgs(args []string) (Options, error) {
 }
 
 // Usage is the help text.
-const Usage = `lumio-ports: what is using this port, and why does Windows say it is taken?
+const Usage = `lumio-ports: what is using this port? Windows, Linux and macOS.
 
 usage: lumio-ports [options] [port or range ...]
 
   (no ports)     list everything that is listening
-  3000           who has port 3000? Also tells you when nothing listens but
-                 Windows has reserved the port (Hyper-V, WSL, Docker)
+  3000           who has port 3000? On Windows it also tells you when nothing
+                 listens but Windows reserved the port (Hyper-V, WSL, Docker)
   3000-3010      the same for a range
   --find NAME    only show programs whose name contains NAME
   --all          include open connections, not only listeners
-  --excluded     show the port ranges Windows reserved
-  --kill         end the program that owns the given port(s); asks first
+  --excluded     show the port ranges Windows reserved (Windows only)
+  --kill         end the program that owns the given port(s); asks first.
+                 Linux and macOS: SIGTERM first, SIGKILL after 3 seconds
   --yes, -y      do not ask before --kill
   --force-system also allow ending system processes and services (dangerous)
   --json         print the result as JSON
@@ -90,6 +96,7 @@ exit code: 0 ok, 1 a port is still taken or reserved, 2 error
 `
 
 var protectedNames = map[string]bool{
+	"systemd": true, "init": true, "launchd": true, "kernel_task": true, "systemd-resolve": true, "systemd-resolved": true,
 	"system": true, "registry": true, "smss.exe": true, "csrss.exe": true, "wininit.exe": true,
 	"winlogon.exe": true, "services.exe": true, "lsass.exe": true, "svchost.exe": true,
 	"dwm.exe": true, "fontdrvhost.exe": true, "lsaiso.exe": true,
@@ -97,7 +104,11 @@ var protectedNames = map[string]bool{
 
 // Protected says if ending the process could break Windows.
 func Protected(pid int, name string) bool {
-	return pid <= 4 || protectedNames[strings.ToLower(name)]
+	low := pid <= 1
+	if goos == "windows" {
+		low = pid <= 4
+	}
+	return low || protectedNames[strings.ToLower(name)]
 }
 
 // hint names programs that people often do not expect to hold a port.
@@ -105,8 +116,16 @@ func hint(name string) string {
 	switch strings.ToLower(name) {
 	case "wslrelay.exe", "wslhost.exe":
 		return "WSL forwards a Linux port here"
-	case "com.docker.backend.exe", "vpnkit.exe", "docker desktop backend.exe":
-		return "Docker Desktop publishes a container port here"
+	case "com.docker.backend.exe", "vpnkit.exe", "docker desktop backend.exe", "docker-proxy", "com.docker.backend", "com.docker.vpnkit", "vpnkit-bridge":
+		return "Docker publishes a container port here (stop the container instead of killing this)"
+	case "controlce", "controlcenter":
+		return "macOS AirPlay Receiver uses ports 5000 and 7000 (System Settings, General, AirDrop & Handoff, turn AirPlay Receiver off)"
+	case "systemd-resolve", "systemd-resolved":
+		return "the systemd DNS stub resolver (port 53)"
+	case "avahi-daemon":
+		return "Avahi (mDNS discovery)"
+	case "cupsd":
+		return "the CUPS print service"
 	case "svchost.exe":
 		return "a Windows service (check the port in Resource Monitor before you stop anything)"
 	case "system":
@@ -180,6 +199,9 @@ func entries(socks []Socket, procs map[int]ProcInfo) []Entry {
 			name = "(unknown)"
 			if s.PID == 0 {
 				name = "(none)"
+				if goos != "windows" {
+					name = "(hidden: need sudo)"
+				}
 			}
 		}
 		out = append(out, Entry{Socket: s, Name: name, Exe: p.Exe})
@@ -219,6 +241,10 @@ func Run(o Options, be Backend, out, errw io.Writer, in io.Reader, self int) int
 		if o.JSON {
 			b, _ := json.MarshalIndent(excl, "", "  ")
 			fmt.Fprintln(out, string(b))
+			return 0
+		}
+		if goos != "windows" {
+			fmt.Fprintln(out, "Reserved port ranges are a Windows feature. Nothing to show on this system.")
 			return 0
 		}
 		if len(excl) == 0 {
@@ -279,6 +305,12 @@ func Run(o Options, be Backend, out, errw io.Writer, in io.Reader, self int) int
 			switch {
 			case len(es) > 0:
 				fmt.Fprint(out, Table(es, "  ", o.All))
+				for _, e := range es {
+					if e.PID == 0 && goos != "windows" {
+						fmt.Fprintln(out, "  the owner is hidden from this user: run it again with sudo to see which program it is")
+						break
+					}
+				}
 				seen := map[string]bool{}
 				for _, e := range es {
 					if h := hint(e.Name); h != "" && !seen[e.Name] {

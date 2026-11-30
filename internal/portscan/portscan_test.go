@@ -255,6 +255,8 @@ func TestPlural(t *testing.T) {
 }
 
 func TestExcludedListing(t *testing.T) {
+	defer func(o string) { goos = o }(goos)
+	goos = "windows"
 	c, out, _ := run(Options{Excluded: true}, newFake(), "")
 	if c != 0 || !strings.Contains(out, "4000-4099") || !strings.Contains(out, "100 ports") {
 		t.Fatalf("%d\n%s", c, out)

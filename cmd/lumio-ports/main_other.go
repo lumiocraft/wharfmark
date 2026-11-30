@@ -1,4 +1,4 @@
-//go:build !windows
+//go:build !windows && !linux && !darwin
 
 package main
 
@@ -10,6 +10,6 @@ import (
 )
 
 func platformMain(portscan.Options) int {
-	fmt.Fprintln(os.Stderr, "lumio-ports reads the Windows connection tables. Build and run it on Windows.")
+	fmt.Fprintln(os.Stderr, "lumio-ports supports Windows, Linux and macOS.")
 	return 2
 }
