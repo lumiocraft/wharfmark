@@ -248,6 +248,12 @@ func TestProtectedAndSelfAreSkipped(t *testing.T) {
 	}
 }
 
+func TestPlural(t *testing.T) {
+	if plural(1, "port", "ports") != "1 port" || plural(2, "port", "ports") != "2 ports" {
+		t.Error("plural wrong")
+	}
+}
+
 func TestExcludedListing(t *testing.T) {
 	c, out, _ := run(Options{Excluded: true}, newFake(), "")
 	if c != 0 || !strings.Contains(out, "4000-4099") || !strings.Contains(out, "100 ports") {

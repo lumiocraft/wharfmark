@@ -150,6 +150,17 @@ func demo(be winnet.Backend) int {
 	step(port)
 	step("--kill", "--yes", port)
 	step(port)
+	if rs, err := be.Excluded(); err == nil {
+		best := portscan.PortRange{}
+		for _, r := range rs {
+			if r.End-r.Start > best.End-best.Start {
+				best = r
+			}
+		}
+		if best.End-best.Start >= 20 {
+			step(strconv.Itoa(best.Start + 10))
+		}
+	}
 	step("--excluded")
 	return 0
 }

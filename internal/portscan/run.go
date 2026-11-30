@@ -227,7 +227,7 @@ func Run(o Options, be Backend, out, errw io.Writer, in io.Reader, self int) int
 		}
 		fmt.Fprintln(out, "TCP port ranges Windows reserved (a program cannot listen inside them):")
 		for _, r := range excl {
-			fmt.Fprintf(out, "  %d-%d  (%d ports)\n", r.Start, r.End, r.End-r.Start+1)
+			fmt.Fprintf(out, "  %d-%d  (%s)\n", r.Start, r.End, plural(r.End-r.Start+1, "port", "ports"))
 		}
 		return 0
 	}
@@ -252,7 +252,7 @@ func Run(o Options, be Backend, out, errw io.Writer, in io.Reader, self int) int
 			return 0
 		}
 		fmt.Fprint(out, Table(es, "", o.All))
-		fmt.Fprintf(out, "\n%d entries\n", len(es))
+		fmt.Fprintf(out, "\n%s\n", plural(len(es), "entry", "entries"))
 		return 0
 	}
 	ports, err := ParsePorts(o.Ports)
@@ -364,4 +364,11 @@ func kill(o Options, be Backend, es []Entry, out, errw io.Writer, rd *bufio.Read
 		fmt.Fprintln(out, "  now free")
 	}
 	return left
+}
+
+func plural(n int, one, many string) string {
+	if n == 1 {
+		return "1 " + one
+	}
+	return fmt.Sprintf("%d %s", n, many)
 }
