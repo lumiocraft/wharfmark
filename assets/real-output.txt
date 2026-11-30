@@ -1,0 +1,41 @@
+> lumio-ports --find lumio
+PROTO  LOCAL            PID   PROCESS          PROGRAM
+TCP    127.0.0.1:59644  3596  lumio-ports.exe  D:\a\lumio-ports\lumio-ports\lumio-ports.exe
+
+1 entry
+
+> lumio-ports 59644
+port 59644
+  PROTO  LOCAL            PID   PROCESS          PROGRAM
+  TCP    127.0.0.1:59644  3596  lumio-ports.exe  D:\a\lumio-ports\lumio-ports\lumio-ports.exe
+
+
+> lumio-ports --kill --yes 59644
+port 59644
+  PROTO  LOCAL            PID   PROCESS          PROGRAM
+  TCP    127.0.0.1:59644  3596  lumio-ports.exe  D:\a\lumio-ports\lumio-ports\lumio-ports.exe
+  ended lumio-ports.exe (3596)
+  now free
+
+
+> lumio-ports 59644
+port 59644
+  free: nothing is listening on it
+
+
+> lumio-ports 49706
+port 49706
+  nothing is listening, but Windows has reserved ports 49696-49795 for itself.
+  Programs get "address already in use" or "permission denied" here (often after Hyper-V, WSL or Docker starts).
+  Use a port outside that range, or as an administrator: net stop winnat, start your program, net start winnat.
+
+
+> lumio-ports --excluded
+TCP port ranges Windows reserved (a program cannot listen inside them):
+  80-80  (1 port)
+  5985-5985  (1 port)
+  5986-5986  (1 port)
+  47001-47001  (1 port)
+  49696-49795  (100 ports)
+  49796-49895  (100 ports)
+
