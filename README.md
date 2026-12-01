@@ -1,6 +1,6 @@
 # Lumio Ports
 
-[![CI](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-ports)](https://github.com/lumiocraft/lumio-ports/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-ports)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-0078d6)
+[![CI](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-ports?color=555555)](https://github.com/lumiocraft/lumio-ports/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-ports?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555555)
 
 **Who is using port 3000? On Windows, Linux and macOS.**
 
