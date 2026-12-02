@@ -1,31 +1,31 @@
-> wharfmark --find lumio
-PROTO  LOCAL            PID   PROCESS          PROGRAM
-TCP    127.0.0.1:59644  3596  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
+> wharfmark --find wharfmark
+PROTO  LOCAL            PID   PROCESS        PROGRAM
+TCP    127.0.0.1:52134  2188  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
 
 1 entry
 
-> wharfmark 59644
-port 59644
-  PROTO  LOCAL            PID   PROCESS          PROGRAM
-  TCP    127.0.0.1:59644  3596  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
+> wharfmark 52134
+port 52134
+  PROTO  LOCAL            PID   PROCESS        PROGRAM
+  TCP    127.0.0.1:52134  2188  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
 
 
-> wharfmark --kill --yes 59644
-port 59644
-  PROTO  LOCAL            PID   PROCESS          PROGRAM
-  TCP    127.0.0.1:59644  3596  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
-  ended wharfmark.exe (3596)
+> wharfmark --kill --yes 52134
+port 52134
+  PROTO  LOCAL            PID   PROCESS        PROGRAM
+  TCP    127.0.0.1:52134  2188  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
+  ended wharfmark.exe (2188)
   now free
 
 
-> wharfmark 59644
-port 59644
+> wharfmark 52134
+port 52134
   free: nothing is listening on it
 
 
-> wharfmark 49706
-port 49706
-  nothing is listening, but Windows has reserved ports 49696-49795 for itself.
+> wharfmark 49696
+port 49696
+  nothing is listening, but Windows has reserved ports 49686-49785 for itself.
   Programs get "address already in use" or "permission denied" here (often after Hyper-V, WSL or Docker starts).
   Use a port outside that range, or as an administrator: net stop winnat, start your program, net start winnat.
 
@@ -36,6 +36,6 @@ TCP port ranges Windows reserved (a program cannot listen inside them):
   5985-5985  (1 port)
   5986-5986  (1 port)
   47001-47001  (1 port)
-  49696-49795  (100 ports)
-  49796-49895  (100 ports)
+  49686-49785  (100 ports)
+  49786-49885  (100 ports)
 
