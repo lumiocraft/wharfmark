@@ -6,11 +6,11 @@ go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {
   $env:GOOS = 'windows'; $env:GOARCH = $arch
-  go build -trimpath -ldflags "-s -w -X main.version=$v" -o "dist/lumio-ports.exe" ./cmd/lumio-ports
-  $dir = "dist/lumio-ports-$v-windows-$arch"
+  go build -trimpath -ldflags "-s -w -X main.version=$v" -o "dist/wharfmark.exe" ./cmd/wharfmark
+  $dir = "dist/wharfmark-$v-windows-$arch"
   New-Item -ItemType Directory -Force $dir | Out-Null
-  Move-Item -Force dist/lumio-ports.exe "$dir/lumio-ports.exe"
+  Move-Item -Force dist/wharfmark.exe "$dir/wharfmark.exe"
   Copy-Item README.md, LICENSE $dir
-  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/lumio-ports-$v-windows-$arch.zip"
+  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/wharfmark-$v-windows-$arch.zip"
 }
-Write-Host "Built dist/lumio-ports-$v-windows-amd64.zip and arm64.zip"
+Write-Host "Built dist/wharfmark-$v-windows-amd64.zip and arm64.zip"

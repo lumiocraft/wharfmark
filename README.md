@@ -1,10 +1,10 @@
-# Lumio Ports
+# wharfmark
 
-[![CI](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-ports/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-ports?color=555555)](https://github.com/lumiocraft/lumio-ports/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-ports?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555555)
+[![CI](https://github.com/lumiocraft/wharfmark/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/wharfmark/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/wharfmark?color=555555)](https://github.com/lumiocraft/wharfmark/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/wharfmark?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555555)
 
 **Who is using port 3000? On Windows, Linux and macOS.**
 
-`lumio-ports` shows the program behind every open port, frees a port in one command (a polite SIGTERM first on Linux and macOS, then SIGKILL), and prints JSON for scripts. On Windows it also tells you when Windows itself reserved the port (the classic Hyper-V / WSL / Docker trap). On macOS it spots the AirPlay Receiver that grabs ports 5000 and 7000. One small binary. No installer, no account, no network, nothing written to disk.
+`wharfmark` shows the program behind every open port, frees a port in one command (a polite SIGTERM first on Linux and macOS, then SIGKILL), and prints JSON for scripts. On Windows it also tells you when Windows itself reserved the port (the classic Hyper-V / WSL / Docker trap). On macOS it spots the AirPlay Receiver that grabs ports 5000 and 7000. One small binary. No installer, no account, no network, nothing written to disk.
 
 [**Download**](../../releases/latest) | [Use](#use) | [Build it yourself](#build-it-yourself)
 
@@ -14,15 +14,15 @@ These are real sessions, recorded by the CI runners of this repo (no mock-up). A
 
 **Windows** (windows-latest), including a port inside a range Windows reserved:
 
-![A real lumio-ports session recorded on a Windows runner](assets/demo.png)
+![A real wharfmark session recorded on a Windows runner](assets/demo.png)
 
 **Linux** (ubuntu-latest, home folder path shortened to `~`):
 
-![A real lumio-ports session recorded on a Linux runner](assets/demo-linux.png)
+![A real wharfmark session recorded on a Linux runner](assets/demo-linux.png)
 
 **macOS** (macos-latest, home folder path shortened to `~`):
 
-![A real lumio-ports session recorded on a macOS runner](assets/demo-macos.png)
+![A real wharfmark session recorded on a macOS runner](assets/demo-macos.png)
 
 The raw text is in [`assets/real-output.txt`](assets/real-output.txt) and the CI run that produced it is linked in the commit.
 
@@ -36,24 +36,24 @@ The raw text is in [`assets/real-output.txt`](assets/real-output.txt) and the CI
 
 | Command | What happens |
 |---|---|
-| `lumio-ports` | lists every listening TCP and UDP port with PID, program name and path |
-| `lumio-ports 3000` | who has port 3000; says **free**, **taken by X** or **reserved by Windows** |
-| `lumio-ports 3000-3010` | the same for a range |
-| `lumio-ports --kill 3000` | ends the owner of the port after you type `yes` |
-| `lumio-ports --find node` | only programs with "node" in the name |
-| `lumio-ports --all` | include open connections, not only listeners |
-| `lumio-ports --excluded` | the port ranges Windows reserved |
+| `wharfmark` | lists every listening TCP and UDP port with PID, program name and path |
+| `wharfmark 3000` | who has port 3000; says **free**, **taken by X** or **reserved by Windows** |
+| `wharfmark 3000-3010` | the same for a range |
+| `wharfmark --kill 3000` | ends the owner of the port after you type `yes` |
+| `wharfmark --find node` | only programs with "node" in the name |
+| `wharfmark --all` | include open connections, not only listeners |
+| `wharfmark --excluded` | the port ranges Windows reserved |
 | `--json` | machine-readable output for scripts |
 
-Exit codes: 0 fine, 1 a port is still taken or reserved, 2 error. That makes it usable in scripts: `lumio-ports 3000 || exit`.
+Exit codes: 0 fine, 1 a port is still taken or reserved, 2 error. That makes it usable in scripts: `wharfmark 3000 || exit`.
 
 Safety: `--kill` asks first (or use `--yes`), never ends itself, and refuses system processes such as `svchost.exe` and `lsass.exe` unless you pass `--force-system`. It also tells you when a port belongs to WSL or Docker, because ending those is rarely what you want.
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download the archive for your system: `lumio-ports-<version>-windows-amd64.zip`, `-linux-amd64.tar.gz`, `-darwin-arm64.tar.gz` (Apple silicon) and so on. `arm64` builds exist for all three systems.
+1. Open the [latest release](../../releases/latest) and download the archive for your system: `wharfmark-<version>-windows-amd64.zip`, `-linux-amd64.tar.gz`, `-darwin-arm64.tar.gz` (Apple silicon) and so on. `arm64` builds exist for all three systems.
 2. Unpack it. Put the binary in a folder on your `PATH`, or run it from where it is.
-3. Run `lumio-ports` (`lumio-ports.exe` on Windows).
+3. Run `wharfmark` (`wharfmark.exe` on Windows).
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
@@ -64,16 +64,16 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 ## Use
 
 ```text
-lumio-ports                  # what is listening?
-lumio-ports 3000             # who has 3000?
-lumio-ports --kill 3000      # free it (asks first)
-lumio-ports 5000-5100        # scan a range
-lumio-ports --excluded       # what did Windows reserve?
+wharfmark                  # what is listening?
+wharfmark 3000             # who has 3000?
+wharfmark --kill 3000      # free it (asks first)
+wharfmark 5000-5100        # scan a range
+wharfmark --excluded       # what did Windows reserve?
 ```
 
 ### When the port is reserved
 
-If nothing listens but the port sits in a reserved block, `lumio-ports` says so and shows the range. The usual fixes are to use a port outside the range, or to restart the Windows NAT service as an administrator (`net stop winnat`, start your program, `net start winnat`). To keep a port for yourself across reboots, reserve it before Hyper-V does with `netsh int ipv4 add excludedportrange protocol=tcp startport=3000 numberofports=1` (administrator).
+If nothing listens but the port sits in a reserved block, `wharfmark` says so and shows the range. The usual fixes are to use a port outside the range, or to restart the Windows NAT service as an administrator (`net stop winnat`, start your program, `net start winnat`). To keep a port for yourself across reboots, reserve it before Hyper-V does with `netsh int ipv4 add excludedportrange protocol=tcp startport=3000 numberofports=1` (administrator).
 
 ## Privacy
 
@@ -84,10 +84,10 @@ It reads the local connection tables and process list (Windows API, `/proc` on L
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-ports.git
-cd lumio-ports
+git clone https://github.com/lumiocraft/wharfmark.git
+cd wharfmark
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o lumio-ports.exe ./cmd/lumio-ports
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o wharfmark.exe ./cmd/wharfmark
 ```
 
 On Windows, `.\build.ps1` builds both architectures and a zip.
@@ -114,7 +114,4 @@ On Windows, `.\build.ps1` builds both architectures and a zip.
 
 MIT, see [LICENSE](LICENSE).
 
----
-
-Made by **Lumio**: small, useful and fun things for your desktop.
-[Payhip](https://payhip.com/lumiodigitalshop) | [Redbubble](https://www.redbubble.com/people/LumioDesignsCo/shop) | [Ko-fi](https://ko-fi.com/lumiostudio)
+MIT licensed. Made by Lumio.

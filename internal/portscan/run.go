@@ -75,9 +75,9 @@ func ParseArgs(args []string) (Options, error) {
 }
 
 // Usage is the help text.
-const Usage = `lumio-ports: what is using this port? Windows, Linux and macOS.
+const Usage = `wharfmark: what is using this port? Windows, Linux and macOS.
 
-usage: lumio-ports [options] [port or range ...]
+usage: wharfmark [options] [port or range ...]
 
   (no ports)     list everything that is listening
   3000           who has port 3000? On Windows it also tells you when nothing

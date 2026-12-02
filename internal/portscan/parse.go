@@ -1,4 +1,4 @@
-// Package portscan is the portable part of lumio-ports: reading the Windows
+// Package portscan is the portable part of wharfmark: reading the Windows
 // socket tables, the netsh reserved-port list, the report text, the safety
 // rules and the whole command flow. The Windows calls sit behind Backend, so
 // all of this is unit tested on any OS.

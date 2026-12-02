@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lumiocraft/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/wharfmark/internal/portscan"
 )
 
 func platformMain(o portscan.Options) int {
@@ -143,7 +143,7 @@ func demo(be portscan.Backend) int {
 	defer cmd.Process.Kill()
 	port := strconv.Itoa(p)
 	step := func(args ...string) {
-		fmt.Println("> lumio-ports " + strings.Join(args, " "))
+		fmt.Println("> wharfmark " + strings.Join(args, " "))
 		o, _ := portscan.ParseArgs(args)
 		portscan.Run(o, be, os.Stdout, os.Stdout, strings.NewReader(""), os.Getpid())
 		fmt.Println()

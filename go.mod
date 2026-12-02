@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-ports
+module github.com/lumiocraft/wharfmark
 
 go 1.22
 

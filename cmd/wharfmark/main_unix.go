@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/lumiocraft/lumio-ports/internal/portscan"
-	"github.com/lumiocraft/lumio-ports/internal/unixnet"
+	"github.com/lumiocraft/wharfmark/internal/portscan"
+	"github.com/lumiocraft/wharfmark/internal/unixnet"
 )
 
 func newBackend() portscan.Backend { return unixnet.Backend{} }

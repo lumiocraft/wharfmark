@@ -1,36 +1,36 @@
-> lumio-ports --find lumio
+> wharfmark --find lumio
 PROTO  LOCAL            PID   PROCESS          PROGRAM
-TCP    127.0.0.1:59644  3596  lumio-ports.exe  D:\a\lumio-ports\lumio-ports\lumio-ports.exe
+TCP    127.0.0.1:59644  3596  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
 
 1 entry
 
-> lumio-ports 59644
+> wharfmark 59644
 port 59644
   PROTO  LOCAL            PID   PROCESS          PROGRAM
-  TCP    127.0.0.1:59644  3596  lumio-ports.exe  D:\a\lumio-ports\lumio-ports\lumio-ports.exe
+  TCP    127.0.0.1:59644  3596  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
 
 
-> lumio-ports --kill --yes 59644
+> wharfmark --kill --yes 59644
 port 59644
   PROTO  LOCAL            PID   PROCESS          PROGRAM
-  TCP    127.0.0.1:59644  3596  lumio-ports.exe  D:\a\lumio-ports\lumio-ports\lumio-ports.exe
-  ended lumio-ports.exe (3596)
+  TCP    127.0.0.1:59644  3596  wharfmark.exe  D:\a\wharfmark\wharfmark\wharfmark.exe
+  ended wharfmark.exe (3596)
   now free
 
 
-> lumio-ports 59644
+> wharfmark 59644
 port 59644
   free: nothing is listening on it
 
 
-> lumio-ports 49706
+> wharfmark 49706
 port 49706
   nothing is listening, but Windows has reserved ports 49696-49795 for itself.
   Programs get "address already in use" or "permission denied" here (often after Hyper-V, WSL or Docker starts).
   Use a port outside that range, or as an administrator: net stop winnat, start your program, net start winnat.
 
 
-> lumio-ports --excluded
+> wharfmark --excluded
 TCP port ranges Windows reserved (a program cannot listen inside them):
   80-80  (1 port)
   5985-5985  (1 port)

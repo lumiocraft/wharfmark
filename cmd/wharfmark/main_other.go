@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lumiocraft/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/wharfmark/internal/portscan"
 )
 
 func platformMain(portscan.Options) int {
-	fmt.Fprintln(os.Stderr, "lumio-ports supports Windows, Linux and macOS.")
+	fmt.Fprintln(os.Stderr, "wharfmark supports Windows, Linux and macOS.")
 	return 2
 }

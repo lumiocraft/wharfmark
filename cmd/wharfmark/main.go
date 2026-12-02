@@ -1,4 +1,4 @@
-// Command lumio-ports shows what is using a port on Windows, explains ports
+// Command wharfmark shows what is using a port on Windows, explains ports
 // that Windows reserved, and frees ports by ending the program that holds them.
 package main
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lumiocraft/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/wharfmark/internal/portscan"
 )
 
 var version = "dev"
@@ -14,7 +14,7 @@ var version = "dev"
 func main() {
 	o, err := portscan.ParseArgs(os.Args[1:])
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-ports:", err)
+		fmt.Fprintln(os.Stderr, "wharfmark:", err)
 		fmt.Fprint(os.Stderr, portscan.Usage)
 		os.Exit(2)
 	}
@@ -23,7 +23,7 @@ func main() {
 		fmt.Print(portscan.Usage)
 		return
 	case o.Version:
-		fmt.Println("lumio-ports", version)
+		fmt.Println("wharfmark", version)
 		return
 	}
 	os.Exit(platformMain(o))

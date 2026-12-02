@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/lumiocraft/lumio-ports/internal/portscan"
-	"github.com/lumiocraft/lumio-ports/internal/winnet"
+	"github.com/lumiocraft/wharfmark/internal/portscan"
+	"github.com/lumiocraft/wharfmark/internal/winnet"
 )
 
 func newBackend() portscan.Backend { return winnet.Backend{} }

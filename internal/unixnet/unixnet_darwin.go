@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lumiocraft/lumio-ports/internal/portscan"
+	"github.com/lumiocraft/wharfmark/internal/portscan"
 )
 
 // Backend implements portscan.Backend for macOS through lsof and ps.

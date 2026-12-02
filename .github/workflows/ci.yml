@@ -22,24 +22,24 @@ jobs:
       - name: Build and self-test (Linux and macOS)
         if: runner.os != 'Windows'
         run: |
-          go build -o lumio-ports ./cmd/lumio-ports
-          ./lumio-ports --version
-          ./lumio-ports --selftest
+          go build -o wharfmark ./cmd/wharfmark
+          ./wharfmark --version
+          ./wharfmark --selftest
       - name: Record a real session (Linux and macOS)
         if: runner.os != 'Windows'
-        run: ./lumio-ports --demo > real-output.txt
+        run: ./wharfmark --demo > real-output.txt
       - name: Build and self-test on real Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-ports.exe ./cmd/lumio-ports
-          ./lumio-ports.exe --version
-          ./lumio-ports.exe --selftest
+          go build -o wharfmark.exe ./cmd/wharfmark
+          ./wharfmark.exe --version
+          ./wharfmark.exe --selftest
           if ($LASTEXITCODE -ne 0) { throw "selftest failed with exit code $LASTEXITCODE" }
       - name: Record a real session for the README
         if: runner.os == 'Windows'
         shell: cmd
-        run: lumio-ports.exe --demo > real-output.txt
+        run: wharfmark.exe --demo > real-output.txt
       - uses: actions/upload-artifact@v4
         with:
           name: real-output-${{ runner.os }}
