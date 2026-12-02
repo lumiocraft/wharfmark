@@ -115,3 +115,7 @@ On Windows, `.\build.ps1` builds both architectures and a zip.
 MIT, see [LICENSE](LICENSE).
 
 MIT licensed. Made by Lumio.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
