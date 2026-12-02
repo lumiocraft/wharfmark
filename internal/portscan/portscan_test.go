@@ -125,6 +125,9 @@ func TestParseArgs(t *testing.T) {
 	if _, err := ParseArgs([]string{"--find"}); err == nil {
 		t.Error("--find without value must fail")
 	}
+	if _, err := ParseArgs([]string{"--kill"}); err == nil {
+		t.Error("--kill without a port must fail")
+	}
 }
 
 type fake struct {

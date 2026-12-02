@@ -71,6 +71,9 @@ func ParseArgs(args []string) (Options, error) {
 			o.Ports = append(o.Ports, a)
 		}
 	}
+	if o.Kill && len(o.Ports) == 0 {
+		return o, fmt.Errorf("--kill needs a port, for example: wharfmark --kill 3000")
+	}
 	return o, nil
 }
 
