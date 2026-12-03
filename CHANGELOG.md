@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-03
+
+Release re-cut so the download file names match the product name. No code change from the previous version.
+
 ## 1.1.0
 
 - Linux and macOS support. Linux reads `/proc`, macOS reads `lsof`. Same commands, same `--json`, same exit codes.
